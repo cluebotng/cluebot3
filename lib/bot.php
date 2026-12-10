@@ -269,7 +269,9 @@ function doarchive(
         foreach ($keepsects as $id => $array) {
             ++$i;
             $b += strlen($array['content']);
-            if (($maxsects > 0) and ($i > $maxsects)) {
+            if ($i <= $minkeep) {
+                $logger->debug("Keeping section due to minkeep: " . $array['header']);
+            } elseif (($maxsects > 0) and ($i > $maxsects)) {
                 $logger->debug("Archiving section due to max sections: " . $array['header']);
                 $archsects[$id] = $array;
                 unset($keepsects[$id]);
